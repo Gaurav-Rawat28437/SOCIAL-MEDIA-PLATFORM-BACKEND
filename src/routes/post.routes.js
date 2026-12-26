@@ -18,10 +18,12 @@ router.post("/create", async (req, res) => {
             authorId: foundUser._id,
             content: content?.trim(),
             imgUrl
-        }).populate(
+        });
+
+        await createdPost.populate(
             "authorId",
             "firstName lastName username displayPicture"
-        )
+        );
 
         if (imgUrl) {
             await userModel.findByIdAndUpdate(foundUser._id, {
